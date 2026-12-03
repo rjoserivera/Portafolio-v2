@@ -1,0 +1,50 @@
+[
+	{
+		"title": "Kreative Vit",
+		"description": "Plataforma de bienestar y productividad desarrollada de extremo a extremo con React 19, Vite 8, PHP 8.3 y MySQL. Incluye bitácora diaria, seguimiento emocional, panel de líderes y gamificación.",
+		"link": "https://kreative-vit.alphadocere.cl/",
+		"image": "/images/projects/kreative-vit.png",
+		"width": 1916,
+		"height": 894
+	},
+	{
+		"title": "Austral Collector",
+		"description": "Plataforma comunitaria para coleccionistas chilenos de figuras vintage y juguetes retro. Solución completa con React, PHP, MySQL y experiencia PWA.",
+		"link": "https://australcollector.cl/",
+		"image": "/images/projects/austral-collector.png",
+		"width": 1589,
+		"height": 904
+	},
+	{
+		"title": "HR Copilot Chile",
+		"description": "Asistente de RR. HH. para consultas sobre el contexto laboral chileno. Desarrollado con Next.js, TypeScript e IA durante el hackathon Zero to Agent de Vercel.",
+		"link": "https://hr-chile.vercel.app",
+		"image": "/images/projects/hr-copilot.png",
+		"width": 1368,
+		"height": 902
+	},
+	{
+		"title": "Kreative · Perfiles",
+		"description": "Sitio institucional y plataforma de perfiles de Kreative. Contribuciones en frontend, flujos de perfiles y onboarding sobre PHP, JavaScript, MySQL y Bootstrap.",
+		"link": "https://kreative.alphadocere.cl/",
+		"image": "/images/projects/kreative-perfiles.png",
+		"width": 1877,
+		"height": 888
+	},
+	{
+		"title": "Wiki Kreative",
+		"description": "Wiki interna para onboarding y gestión de conocimiento. Colaboración en publicaciones, filtros, manejo de rutas, roles y autenticación JWT.",
+		"link": "https://wiki.alphadocere.cl/frontend/",
+		"image": "/images/projects/wiki-kreative.png",
+		"width": 1495,
+		"height": 897
+	},
+	{
+		"title": "Sistema Auth",
+		"description": "Sistema central de autenticación de Alpha Docere con registro, acceso, protección de rutas, verificación por correo y QR sobre JWT, PHP y MySQL.",
+		"link": "https://systemauth.alphadocere.cl/",
+		"image": "/images/projects/system-auth.png",
+		"width": 1074,
+		"height": 912
+	}
+]

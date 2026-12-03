@@ -1,0 +1,21 @@
+[
+	{
+		"id": "kreative-alphadocere",
+		"institution": "Kreative · Alpha Docere",
+		"role": "Desarrollador Full Stack (Práctica y colaboración)",
+		"detail": "Proyectos trabajados en colaboración: Kreative Vit, Kreative · Perfiles, Wiki Kreative y Sistema Auth.",
+		"location": "Región de Ñuble, CL",
+		"duration": "2024 – actual",
+		"short": "kreative",
+		"tint": { "day": "#151916", "night": "#c4ffb1" }
+	},
+	{
+		"id": "austral-collector",
+		"institution": "Austral Collector · Alpha Docere",
+		"role": "Desarrollador Full Stack (En colaboración)",
+		"detail": "Proyecto por dato de Alpha Docere, desarrollado de principio a fin (React, PHP, MySQL y PWA).",
+		"location": "Región de Ñuble, CL",
+		"duration": "2025 – 2026",
+		"short": "fullstack"
+	}
+]

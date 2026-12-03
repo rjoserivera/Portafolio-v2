@@ -1,0 +1,169 @@
+<script lang="ts">
+	import Icon from './Icon.svelte';
+	import { site } from '#lib/site.ts';
+
+	let dialog: HTMLDialogElement | undefined = $state();
+	let subject = $state('Oportunidad laboral');
+	let body = $state('Hola José,\n\nRevisé tu portafolio y me gustaría conversar contigo.');
+
+	export function open() {
+		dialog?.showModal();
+	}
+
+	function closeOnBackdrop(event: MouseEvent) {
+		if (event.target === dialog) dialog?.close();
+	}
+
+	function sendMail(event: SubmitEvent) {
+		event.preventDefault();
+		const params = new URLSearchParams({ subject, body });
+		window.location.href = `mailto:${site.email}?${params.toString()}`;
+	}
+</script>
+
+<dialog bind:this={dialog} aria-labelledby="mail-title" onclick={closeOnBackdrop}>
+	<div class="frame">
+		<header>
+			<h2 id="mail-title">Escribe a José</h2>
+			<button type="button" class="close" onclick={() => dialog?.close()} aria-label="Cerrar">
+				<Icon name="close" />
+			</button>
+		</header>
+		<form class="form" onsubmit={sendMail}>
+			<label>
+				<span>Asunto</span>
+				<input type="text" bind:value={subject} required />
+			</label>
+			<label>
+				<span>Mensaje</span>
+				<textarea rows="5" bind:value={body} required></textarea>
+			</label>
+			<div class="actions">
+				<button type="submit" class="send">
+					<Icon name="mail" size={18} />
+					Abrir en correo
+				</button>
+				<a class="direct" href="mailto:{site.email}">{site.email}</a>
+			</div>
+		</form>
+		<p class="alt">
+			¿Prefieres otro medio? Encuéntrame en
+			<a href={site.linkedin}>LinkedIn</a> o
+			<a href={site.github}>GitHub</a>.
+		</p>
+	</div>
+</dialog>
+
+<style>
+	dialog {
+		width: min(36rem, calc(100vw - 2rem));
+		max-height: calc(100svh - 2rem);
+		padding: 0;
+		border: 1px solid var(--rule);
+		border-radius: 8px;
+		background: var(--ground);
+		color: var(--ink);
+		box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.5);
+	}
+	dialog::backdrop {
+		background: rgb(11 10 26 / 0.55);
+	}
+	dialog[open] {
+		animation: arrive 0.45s var(--ease-out);
+	}
+	@keyframes arrive {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+	}
+	.frame {
+		display: grid;
+		gap: 1rem;
+		padding: 1.25rem 1.25rem 1.5rem;
+	}
+	header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	h2 {
+		margin: 0;
+		font-size: 1.75rem;
+		font-weight: 800;
+		font-stretch: 70%;
+		text-transform: uppercase;
+	}
+	.close {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		cursor: pointer;
+		color: var(--ink);
+	}
+	.close:hover {
+		background: var(--ground-raised);
+	}
+	.form {
+		display: grid;
+		gap: 0.9rem;
+	}
+	label {
+		display: grid;
+		gap: 0.35rem;
+	}
+	label span {
+		font-family: var(--font-code);
+		font-size: 0.8125rem;
+		color: var(--ink-soft);
+	}
+	input,
+	textarea {
+		width: 100%;
+		padding: 0.65rem 0.75rem;
+		border: 1px solid var(--rule);
+		border-radius: 4px;
+		background: var(--ground-raised);
+		color: var(--ink);
+		font: inherit;
+		resize: vertical;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+	}
+	.send {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 44px;
+		padding: 0 1.15rem;
+		border: 1px solid var(--ink);
+		border-radius: 4px;
+		background: var(--ink);
+		color: var(--ground);
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.send:hover {
+		background: transparent;
+		color: var(--ink);
+	}
+	.direct {
+		font-family: var(--font-code);
+		font-size: 0.875rem;
+		color: var(--ink-soft);
+	}
+	.alt {
+		margin: 0;
+		font-size: 0.9375rem;
+		color: var(--ink-soft);
+	}
+	.alt a {
+		color: var(--ink);
+	}
+</style>

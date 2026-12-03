@@ -1,0 +1,52 @@
+[
+	{
+		"id": "titulo-tns",
+		"title": "Técnico de Nivel Superior Analista Programador",
+		"institution": "Instituto Profesional INACAP",
+		"year": "2026",
+		"badge": "Título oficial",
+		"featured": true,
+		"description": "Título oficial de Técnico de Nivel Superior en la carrera de Analista Programador, otorgado por el Instituto Profesional INACAP tras completar el plan de estudios y cumplir todos los requisitos académicos.",
+		"file": "/certificados/CERTIFICADO DE TITULO.pdf"
+	},
+	{
+		"id": "cert-fullstack",
+		"title": "Desarrollador Full Stack",
+		"institution": "Instituto Profesional INACAP",
+		"year": "2025",
+		"badge": "Certificado",
+		"featured": false,
+		"description": "Certificado en desarrollo web Full Stack con tecnologías modernas de frontend y backend.",
+		"file": "/certificados/CERTIFICADO EN DESARROLLADOR FULL STACK.pdf"
+	},
+	{
+		"id": "cert-multicloud",
+		"title": "Arquitectura Multicloud",
+		"institution": "Instituto Profesional INACAP",
+		"year": "2025",
+		"badge": "Certificado",
+		"featured": false,
+		"description": "Certificado en diseño e implementación de soluciones en arquitecturas cloud híbridas y multicloud.",
+		"file": "/certificados/CERTIFICADO EN ARQUITECTURA MULTICLOUD.pdf"
+	},
+	{
+		"id": "cert-infraestructura",
+		"title": "Infraestructura TI Segura",
+		"institution": "Instituto Profesional INACAP",
+		"year": "2025",
+		"badge": "Certificado",
+		"featured": false,
+		"description": "Certificado en diseño y administración de infraestructura TI con foco en seguridad y redes.",
+		"file": "/certificados/CERTIFICADO EN INFRAESTRUCTURA TI SEGURA.pdf"
+	},
+	{
+		"id": "cert-dev-inicial",
+		"title": "Desarrollo de Aplicaciones Iniciales",
+		"institution": "Instituto Profesional INACAP",
+		"year": "2024",
+		"badge": "Certificado",
+		"featured": false,
+		"description": "Certificado en fundamentos de desarrollo de aplicaciones y programación estructurada.",
+		"file": "/certificados/CERTIFICADO EN DESARROLLO DE APLICACIONES INICIALES.pdf"
+	}
+]

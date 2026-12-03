@@ -1,0 +1,26 @@
+[
+	{
+		"id": "inacap-ing",
+		"institution": "Instituto Profesional INACAP",
+		"role": "Ingeniería en Informática",
+		"location": "Región de Ñuble, CL",
+		"duration": "2026 – actual",
+		"short": "inacap"
+	},
+	{
+		"id": "inacap-tns",
+		"institution": "Instituto Profesional INACAP",
+		"role": "TNS Analista Programador (Titulado)",
+		"location": "Región de Ñuble, CL",
+		"duration": "2024 – 2026",
+		"short": "inacap"
+	},
+	{
+		"id": "electronica",
+		"institution": "Enseñanza Media Técnico-Profesional",
+		"role": "Técnico de Nivel Medio en Electrónica",
+		"location": "Chile",
+		"duration": "2013 – 2015",
+		"short": "electronica"
+	}
+]
