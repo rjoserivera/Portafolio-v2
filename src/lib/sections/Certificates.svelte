@@ -4,10 +4,24 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import SectionTitle from '#lib/components/SectionTitle.svelte';
 
-	const featured = certificates[0];
-	const rest = certificates.slice(1);
+	type Certificate = (typeof certificates)[number];
+
+	// The preview beside the list follows whichever certificate is hovered or focused
+	let current = $state(0);
 
 	const accents: Record<string, { border: string; bg: string; pill: string; pillInk: string }> = {
+		'titulo-tns': {
+			border: 'light-dark(#d97706, #fbbf24)',
+			bg: 'light-dark(rgb(245 158 11 / 0.10), rgb(251 191 36 / 0.10))',
+			pill: 'light-dark(#d97706, #fbbf24)',
+			pillInk: '#0b0a1a'
+		},
+		'cert-aifm': {
+			border: 'light-dark(#0891b2, #22d3ee)',
+			bg: 'light-dark(rgb(8 145 178 / 0.09), rgb(34 211 238 / 0.10))',
+			pill: 'light-dark(#cffafe, rgb(34 211 238 / 0.18))',
+			pillInk: 'light-dark(#155e75, #67e8f9)'
+		},
 		'cert-fullstack': {
 			border: 'light-dark(#16a34a, #4ade80)',
 			bg: 'light-dark(rgb(22 163 74 / 0.08), rgb(74 222 128 / 0.09))',
@@ -35,205 +49,134 @@
 	};
 </script>
 
+{#snippet preview(cert: Certificate, className: string, shown = true)}
+	<img
+		class="shot {className}"
+		class:shown
+		src={asset(cert.image)}
+		alt=""
+		width={cert.width}
+		height={cert.height}
+		loading="lazy"
+		decoding="async"
+	/>
+{/snippet}
+
 <section class="section" aria-labelledby="certificates">
 	<SectionTitle id="certificates" text="Certificados" />
 
 	<p class="intro">
-		Títulos y credenciales oficiales obtenidas en el Instituto Profesional INACAP. Puedes abrir o
-		descargar cada documento en PDF.
+		Títulos y credenciales oficiales obtenidas en el Instituto Profesional INACAP y Certiprof®. Pasa
+		el cursor por cualquiera para previsualizar el documento o descárgalo en PDF.
 	</p>
 
-	<article class="featured">
-		<div class="meta">
-			<span class="badge">{featured.badge}</span>
-			<span class="when tabular">{featured.institution} · {featured.year}</span>
-		</div>
-		<div class="body">
-			<div>
-				<h3 class="storm-type">{featured.title}</h3>
-				<p>{featured.description}</p>
-			</div>
-			<div class="actions">
-				<a
-					class="btn primary"
-					href={asset(featured.file)}
-					target="_blank"
-					rel="noopener noreferrer"
+	<div class="layout">
+		<ol class="list">
+			{#each certificates as cert, i (cert.id)}
+				{@const tone = accents[cert.id] ?? accents['cert-fullstack']}
+				<li
+					class="item"
+					class:current={current === i}
+					class:featured={cert.featured}
+					style:--accent-border={tone.border}
+					style:--accent-bg={tone.bg}
+					style:--accent-pill={tone.pill}
+					style:--accent-pill-ink={tone.pillInk}
+					onmouseenter={() => (current = i)}
+					onfocusin={() => (current = i)}
 				>
-					Ver título
-					<Icon name="arrow-up-right" size={16} />
-				</a>
-				<a class="btn" href={asset(featured.file)} download>
-					Descargar PDF
-					<Icon name="arrow-down" size={16} />
-				</a>
-			</div>
-		</div>
-	</article>
+					<div class="card-top">
+						<span class="pill">{cert.badge}</span>
+						<span class="when tabular">{cert.institution} · {cert.year}</span>
+					</div>
+					<h3 class:storm-type={cert.featured}>{cert.title}</h3>
+					<p class="desc">{cert.description}</p>
+					<div class="links">
+						<a
+							class="btn-sm primary"
+							href={asset(cert.file)}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{cert.featured ? 'Ver título' : 'Ver certificado'}
+							<Icon name="arrow-up-right" size={14} />
+						</a>
+						<a class="btn-sm" href={asset(cert.file)} download>
+							Descargar PDF
+							<Icon name="arrow-down" size={14} />
+						</a>
+					</div>
+					{@render preview(cert, 'thumb')}
+				</li>
+			{/each}
+		</ol>
 
-	<ul class="grid">
-		{#each rest as cert (cert.id)}
-			{@const tone = accents[cert.id] ?? accents['cert-fullstack']}
-			<li
-				class="card"
-				style:--accent-border={tone.border}
-				style:--accent-bg={tone.bg}
-				style:--accent-pill={tone.pill}
-				style:--accent-pill-ink={tone.pillInk}
-			>
-				<div class="card-top">
-					<span class="pill">{cert.badge}</span>
-					<span class="when tabular">{cert.year}</span>
-				</div>
-				<h4>{cert.title}</h4>
-				<p class="inst">{cert.institution}</p>
-				<p>{cert.description}</p>
-				<div class="links">
-					<a
-						class="btn-sm primary"
-						href={asset(cert.file)}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						Ver certificado
-						<Icon name="arrow-up-right" size={14} />
-					</a>
-					<a class="btn-sm" href={asset(cert.file)} download>
-						Descargar PDF
-						<Icon name="arrow-down" size={14} />
-					</a>
-				</div>
-			</li>
-		{/each}
-	</ul>
+		<figure class="preview" aria-hidden="true">
+			<div class="stage">
+				{#each certificates as cert, i (cert.id)}
+					{@render preview(cert, 'frame', current === i)}
+				{/each}
+			</div>
+			<figcaption>
+				{certificates[current].title} · {certificates[current].institution}
+			</figcaption>
+		</figure>
+	</div>
 </section>
 
 <style>
 	.intro {
 		margin: 0 0 2rem;
-		max-width: 58ch;
+		max-width: 60ch;
 		color: var(--ink-soft);
 	}
-	.featured {
+	.layout {
 		display: grid;
-		gap: 1rem;
-		padding: clamp(1.5rem, 3vw, 2.25rem);
-		border: 1.5px solid light-dark(#d97706, #fbbf24);
-		border-radius: 8px;
-		background: linear-gradient(
-			135deg,
-			light-dark(rgb(245 158 11 / 0.14), rgb(251 191 36 / 0.14)),
-			light-dark(rgb(245 158 11 / 0.03), rgb(251 191 36 / 0.03))
-		);
-		box-shadow: 0 12px 40px -20px light-dark(rgb(217 119 6 / 0.3), rgb(251 191 36 / 0.25));
-		margin-bottom: 2rem;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+		gap: clamp(2rem, 5vw, 5rem);
+		align-items: start;
 	}
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 1rem;
-	}
-	.badge {
-		font-family: var(--font-code);
-		font-size: 0.75rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		padding: 0.25rem 0.65rem;
-		border-radius: 3px;
-		background: light-dark(#d97706, #fbbf24);
-		color: #0b0a1a;
-	}
-	.when {
-		font-family: var(--font-code);
-		font-size: 0.8125rem;
-		color: var(--ink-soft);
-	}
-	.body {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 1.5rem 2.5rem;
-		align-items: end;
-	}
-	.featured h3 {
-		margin: 0 0 0.65rem;
-		font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-		color: var(--ink);
-	}
-	.featured p {
-		margin: 0;
-		max-width: 62ch;
-		color: var(--ink-soft);
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-	}
-	.btn {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.45rem;
-		min-height: 44px;
-		padding: 0 1rem;
-		border: 1px solid light-dark(#b45309, #fbbf24);
-		border-radius: 4px;
-		color: var(--ink);
-		font-weight: 600;
-		font-size: 0.9375rem;
-		text-decoration: none;
-		transition:
-			background-color 0.3s var(--ease-out),
-			color 0.3s var(--ease-out);
-	}
-	.btn:hover {
-		background: light-dark(#b45309, #fbbf24);
-		color: #0b0a1a;
-	}
-	.btn.primary {
-		background: light-dark(#d97706, #fbbf24);
-		color: #0b0a1a;
-	}
-	.btn.primary:hover {
-		background: transparent;
-		color: var(--ink);
-	}
-	.grid {
+	.list {
 		list-style: none;
 		padding: 0;
 		margin: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-		gap: 1.25rem;
+		gap: 1rem;
 	}
-	.card {
+	.item {
 		display: grid;
-		grid-template-rows: auto auto auto 1fr auto;
-		gap: 0.5rem;
+		gap: 0.55rem;
 		padding: 1.25rem;
 		border: 1px solid var(--rule);
-		border-top: 3px solid var(--accent-border);
+		border-left: 3.5px solid var(--accent-border);
 		border-radius: 6px;
 		background: var(--accent-bg);
 		transition:
 			border-color 0.25s var(--ease-out),
-			transform 0.25s var(--ease-out);
+			transform 0.25s var(--ease-out),
+			box-shadow 0.25s var(--ease-out);
 	}
-	.card:hover {
+	.item:hover,
+	.item.current {
 		border-color: var(--accent-border);
-		transform: translateY(-2px);
+		transform: translateX(3px);
+		box-shadow: 0 10px 30px -20px var(--accent-border);
+	}
+	.item.featured {
+		border-width: 1.5px;
+		border-left-width: 4px;
 	}
 	.card-top {
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.4rem 0.75rem;
 	}
 	.pill {
 		font-family: var(--font-code);
 		font-size: 0.72rem;
-		font-weight: 600;
+		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
 		padding: 0.2rem 0.55rem;
@@ -241,31 +184,39 @@
 		background: var(--accent-pill);
 		color: var(--accent-pill-ink);
 	}
-	.card h4 {
-		margin: 0.25rem 0 0;
-		font-size: 1.25rem;
+	.when {
+		font-family: var(--font-code);
+		font-size: 0.8125rem;
+		color: var(--ink-soft);
+	}
+	h3 {
+		margin: 0.15rem 0 0;
+		font-size: clamp(1.2rem, 2.2vw, 1.55rem);
 		font-weight: 700;
 		font-stretch: 85%;
 		line-height: 1.2;
 		color: var(--ink);
+		transition: color 0.3s var(--ease-out);
 	}
-	.inst {
-		margin: 0;
-		font-size: 0.8125rem;
-		font-family: var(--font-code);
-		color: var(--accent-pill-ink);
+	h3.storm-type {
+		font-size: clamp(1.45rem, 2.6vw, 2rem);
+		line-height: 0.95;
 	}
-	.card p:not(.inst) {
+	.item.current h3 {
+		color: var(--accent-border);
+	}
+	.desc {
 		margin: 0;
 		font-size: 0.9375rem;
 		color: var(--ink-soft);
 		line-height: 1.5;
+		max-width: 54ch;
 	}
 	.links {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.6rem;
-		margin-top: 0.75rem;
+		margin-top: 0.35rem;
 	}
 	.btn-sm {
 		display: inline-flex;
@@ -296,9 +247,58 @@
 		background: transparent;
 		color: var(--ink);
 	}
-	@media (max-width: 52rem) {
-		.body {
+	.thumb {
+		display: none;
+	}
+	.preview {
+		position: sticky;
+		top: 6rem;
+		margin: 0;
+		display: grid;
+		gap: 0.75rem;
+	}
+	.stage {
+		display: grid;
+		place-items: center;
+	}
+	.shot {
+		width: 100%;
+		max-height: 74svh;
+		height: auto;
+		object-fit: contain;
+		border-radius: 6px;
+		outline: 1px solid var(--rule);
+		background: #fff;
+	}
+	.frame {
+		grid-area: 1 / 1;
+		opacity: 0;
+		filter: saturate(0.6) blur(6px);
+		transform: scale(1.02);
+		transition:
+			opacity 0.5s var(--ease-out),
+			filter 0.6s var(--ease-out),
+			transform 0.6s var(--ease-out);
+	}
+	.frame.shown {
+		opacity: 1;
+		filter: none;
+		transform: none;
+	}
+	figcaption {
+		font-size: 0.875rem;
+		color: var(--ink-soft);
+	}
+	@media (max-width: 56rem) {
+		.layout {
 			grid-template-columns: 1fr;
+		}
+		.preview {
+			display: none;
+		}
+		.thumb {
+			display: block;
+			margin-top: 0.75rem;
 		}
 	}
 </style>

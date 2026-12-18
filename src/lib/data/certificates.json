@@ -7,7 +7,23 @@
 		"badge": "Título oficial",
 		"featured": true,
 		"description": "Título oficial de Técnico de Nivel Superior en la carrera de Analista Programador, otorgado por el Instituto Profesional INACAP tras completar el plan de estudios y cumplir todos los requisitos académicos.",
-		"file": "/certificados/CERTIFICADO DE TITULO.pdf"
+		"file": "/certificados/CERTIFICADO DE TITULO.pdf",
+		"image": "/images/certificates/titulo-tns.webp",
+		"width": 1280,
+		"height": 1657
+	},
+	{
+		"id": "cert-aifm",
+		"title": "AI Foundation Microcredential (AIFM™)",
+		"institution": "Certiprof®",
+		"year": "2026",
+		"badge": "Microcredencial",
+		"featured": false,
+		"description": "Credencial internacional en fundamentos de Inteligencia Artificial (ID 900005545, vigente hasta dic. 2027), otorgada por Certiprof®.",
+		"file": "/certificados/Credential AIFM - Jose Eliecer Rivera Perez.pdf",
+		"image": "/images/certificates/cert-aifm.webp",
+		"width": 1280,
+		"height": 905
 	},
 	{
 		"id": "cert-fullstack",
@@ -17,7 +33,10 @@
 		"badge": "Certificado",
 		"featured": false,
 		"description": "Certificado en desarrollo web Full Stack con tecnologías modernas de frontend y backend.",
-		"file": "/certificados/CERTIFICADO EN DESARROLLADOR FULL STACK.pdf"
+		"file": "/certificados/CERTIFICADO EN DESARROLLADOR FULL STACK.pdf",
+		"image": "/images/certificates/cert-fullstack.webp",
+		"width": 1280,
+		"height": 1657
 	},
 	{
 		"id": "cert-multicloud",
@@ -27,7 +46,10 @@
 		"badge": "Certificado",
 		"featured": false,
 		"description": "Certificado en diseño e implementación de soluciones en arquitecturas cloud híbridas y multicloud.",
-		"file": "/certificados/CERTIFICADO EN ARQUITECTURA MULTICLOUD.pdf"
+		"file": "/certificados/CERTIFICADO EN ARQUITECTURA MULTICLOUD.pdf",
+		"image": "/images/certificates/cert-multicloud.webp",
+		"width": 1280,
+		"height": 1657
 	},
 	{
 		"id": "cert-infraestructura",
@@ -37,7 +59,10 @@
 		"badge": "Certificado",
 		"featured": false,
 		"description": "Certificado en diseño y administración de infraestructura TI con foco en seguridad y redes.",
-		"file": "/certificados/CERTIFICADO EN INFRAESTRUCTURA TI SEGURA.pdf"
+		"file": "/certificados/CERTIFICADO EN INFRAESTRUCTURA TI SEGURA.pdf",
+		"image": "/images/certificates/cert-infraestructura.webp",
+		"width": 1280,
+		"height": 1657
 	},
 	{
 		"id": "cert-dev-inicial",
@@ -47,6 +72,9 @@
 		"badge": "Certificado",
 		"featured": false,
 		"description": "Certificado en fundamentos de desarrollo de aplicaciones y programación estructurada.",
-		"file": "/certificados/CERTIFICADO EN DESARROLLO DE APLICACIONES INICIALES.pdf"
+		"file": "/certificados/CERTIFICADO EN DESARROLLO DE APLICACIONES INICIALES.pdf",
+		"image": "/images/certificates/cert-dev-inicial.webp",
+		"width": 1280,
+		"height": 1657
 	}
 ]

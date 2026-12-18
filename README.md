@@ -143,13 +143,14 @@ Sistema central de autenticación con registro, acceso, protección de rutas, ve
 
 ---
 
-## Títulos y certificados (INACAP)
+## Títulos y certificados
 
-- **Técnico de Nivel Superior Analista Programador** — Título oficial (2026)
-- **Desarrollador Full Stack** — Certificado (2025)
-- **Arquitectura Multicloud** — Certificado (2025)
-- **Infraestructura TI Segura** — Certificado (2025)
-- **Desarrollo de Aplicaciones Iniciales** — Certificado (2024)
+- **Técnico de Nivel Superior Analista Programador** — Título oficial INACAP (2026)
+- **AI Foundation Microcredential (AIFM™)** — Certiprof® (2026)
+- **Desarrollador Full Stack** — Certificado INACAP (2025)
+- **Arquitectura Multicloud** — Certificado INACAP (2025)
+- **Infraestructura TI Segura** — Certificado INACAP (2025)
+- **Desarrollo de Aplicaciones Iniciales** — Certificado INACAP (2024)
 
 ---
 
