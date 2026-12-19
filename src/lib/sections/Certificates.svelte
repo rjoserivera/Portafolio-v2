@@ -45,6 +45,12 @@
 			bg: 'light-dark(rgb(124 58 237 / 0.08), rgb(167 139 250 / 0.09))',
 			pill: 'light-dark(#ede9fe, rgb(167 139 250 / 0.18))',
 			pillInk: 'light-dark(#5b21b6, #c4b5fd)'
+		},
+		'cert-oracle-sql': {
+			border: 'light-dark(#dc2626, #f87171)',
+			bg: 'light-dark(rgb(220 38 38 / 0.08), rgb(248 113 113 / 0.09))',
+			pill: 'light-dark(#fee2e2, rgb(248 113 113 / 0.18))',
+			pillInk: 'light-dark(#991b1b, #fca5a5)'
 		}
 	};
 </script>
@@ -66,8 +72,9 @@
 	<SectionTitle id="certificates" text="Certificados" />
 
 	<p class="intro">
-		Títulos y credenciales oficiales obtenidas en el Instituto Profesional INACAP y Certiprof®. Pasa
-		el cursor por cualquiera para previsualizar el documento o descárgalo en PDF.
+		Títulos y credenciales oficiales obtenidas en el Instituto Profesional INACAP, Certiprof® y
+		Oracle Academy. Pasa el cursor por cualquiera para previsualizar el documento o descárgalo en
+		PDF.
 	</p>
 
 	<div class="layout">

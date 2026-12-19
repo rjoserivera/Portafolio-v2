@@ -151,6 +151,7 @@ Sistema central de autenticación con registro, acceso, protección de rutas, ve
 - **Arquitectura Multicloud** — Certificado INACAP (2025)
 - **Infraestructura TI Segura** — Certificado INACAP (2025)
 - **Desarrollo de Aplicaciones Iniciales** — Certificado INACAP (2024)
+- **Database Programming with SQL** — Oracle Academy · INACAP (2024)
 
 ---
 

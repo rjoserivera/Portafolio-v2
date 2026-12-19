@@ -76,5 +76,18 @@
 		"image": "/images/certificates/cert-dev-inicial.webp",
 		"width": 1280,
 		"height": 1657
+	},
+	{
+		"id": "cert-oracle-sql",
+		"title": "Database Programming with SQL",
+		"institution": "Oracle Academy · INACAP",
+		"year": "2024",
+		"badge": "Certificado",
+		"featured": false,
+		"description": "Award of Completion en programación de bases de datos con SQL, otorgado por Oracle Academy junto a INACAP (oct. 2024).",
+		"file": "/certificados/Oracle_Academy_Database_Programming_with_SQL.pdf",
+		"image": "/images/certificates/cert-oracle-sql.webp",
+		"width": 1280,
+		"height": 905
 	}
 ]
