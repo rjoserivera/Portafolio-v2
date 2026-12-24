@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { asset } from '#lib/assets.ts';
 	import Icon from '#lib/components/Icon.svelte';
 	import { resolveColors } from '#lib/storm/glyphs.ts';
 	import { paintDay, paintNight, sparkles, type Sparkle } from '#lib/storm/sky.ts';
@@ -38,6 +39,8 @@
 	let asleep = $state(false);
 	// Plays once over the sky when the light changes
 	let shift: '' | 'sunset' | 'sunrise' = $state('');
+	// Scroll progress through the hero (0 at top -> 1 scrolled out) for the portrait fade
+	let scrollProgress = $state(0);
 	// Width each sky was last painted at, so a light change only paints what's stale
 	const painted: Record<Light, number> = { day: 0, night: 0 };
 	let zone: HTMLDivElement | undefined = $state();
@@ -151,6 +154,28 @@
 		const seen = new IntersectionObserver(([entry]) => (asleep = !entry.isIntersecting));
 		seen.observe(hero!);
 
+		// Smooth scroll-linked fade/rise/blur for the hero portrait
+		let scrollRaf = 0;
+		const updateScroll = () => {
+			scrollRaf = 0;
+			if (!hero || reduceMotion) {
+				scrollProgress = 0;
+				return;
+			}
+			const rect = hero.getBoundingClientRect();
+			const range = Math.max(rect.height * 0.72, 260);
+			const next = Math.min(1, Math.max(0, -rect.top / range));
+			if (Math.abs(next - scrollProgress) > 0.002) {
+				scrollProgress = next;
+			}
+		};
+		const onScroll = () => {
+			if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScroll);
+		};
+		updateScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+
 		// The weather cycles through the traits on its own while it's on screen,
 		// until the visitor picks one; reduced motion keeps the first word
 		const rotation = reduceMotion
@@ -162,9 +187,12 @@
 
 		return () => {
 			cancelAnimationFrame(firstFrame);
+			cancelAnimationFrame(scrollRaf);
 			clearTimeout(firstPaint);
 			clearTimeout(shiftTimer);
 			clearTimeout(resizeTimer);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
 			resized.disconnect();
 			seen.disconnect();
 			stopWatchingLight();
@@ -176,7 +204,13 @@
 	});
 </script>
 
-<section class="hero" id="top" aria-labelledby="hero-name" bind:this={hero}>
+<section
+	class="hero"
+	id="top"
+	aria-labelledby="hero-name"
+	bind:this={hero}
+	style:--hero-scroll={scrollProgress}
+>
 	<!-- The sky behind the weather: window light and a branch by day, the Milky Way by night -->
 	<div class="sky" class:settled class:asleep aria-hidden="true">
 		<div class="day" class:on={light === 'day'}>
@@ -203,6 +237,24 @@
 		<div class="dusk {shift}"></div>
 	</div>
 	<canvas class="weather" bind:this={canvas} aria-hidden="true"></canvas>
+
+	<!-- Retrato recortado sin fondo: sobresale con relieve y se desvanece suavemente al hacer scroll -->
+	<div
+		class="hero-portrait"
+		style:--portrait-accent={traitColors[active]}
+		aria-hidden="true"
+	>
+		<div class="portrait-aura"></div>
+		<img
+			src={asset('/images/yo-cutout.png')}
+			alt=""
+			width="1269"
+			height="1240"
+			decoding="async"
+			fetchpriority="high"
+		/>
+	</div>
+
 	<div class="word-zone" bind:this={zone} aria-hidden="true"></div>
 
 	<div class="copy">
@@ -241,6 +293,7 @@
 
 <style>
 	.hero {
+		--hero-scroll: 0;
 		position: relative;
 		min-height: calc(100svh - var(--nav-h));
 		display: grid;
@@ -409,17 +462,110 @@
 		inset: 0;
 		width: 100%;
 		height: 100%;
-		z-index: -1;
+		/* Las letras de la tormenta pasan por encima del pecho; la máscara despeja suavemente
+		   el rostro para que los puntitos ambientales no lo crucen */
+		z-index: 2;
+		pointer-events: none;
+		opacity: calc(1 - var(--hero-scroll) * 1.12);
+		transform: translate3d(0, calc(var(--hero-scroll) * 28px), 0);
+		will-change: opacity, transform;
+		mask-image: radial-gradient(
+			ellipse clamp(8rem, 13vw, 14rem) clamp(7.5rem, 18vh, 13.5rem)
+				at calc(100% - clamp(10rem, 18vw, 19rem)) 29%,
+			transparent 0%,
+			transparent 50%,
+			#000 88%
+		);
+		-webkit-mask-image: radial-gradient(
+			ellipse clamp(8rem, 13vw, 14rem) clamp(7.5rem, 18vh, 13.5rem)
+				at calc(100% - clamp(10rem, 18vw, 19rem)) 29%,
+			transparent 0%,
+			transparent 50%,
+			#000 88%
+		);
+	}
+	/* Retrato hero integrado al fondo editorial: más elevado para que las palabras pasen a la
+	   altura del pecho; al scrollear se desplaza hacia la derecha y hacia abajo mientras se desvanece. */
+	.hero-portrait {
+		--portrait-opacity: light-dark(0.76, 0.78);
+		position: absolute;
+		right: clamp(-2rem, -0.5vw, 0px);
+		bottom: clamp(1.5rem, 6.5vh, 4.5rem);
+		height: min(82svh, 43rem);
+		aspect-ratio: 1269 / 1240;
+		max-width: 60vw;
+		display: grid;
+		align-items: end;
+		justify-items: end;
+		pointer-events: none;
+		user-select: none;
+		z-index: 0;
+		opacity: calc(var(--portrait-opacity) * (1 - var(--hero-scroll) * 1.25));
+		transform: translate3d(
+				calc(var(--hero-scroll) * 90px),
+				calc(var(--hero-scroll) * 96px),
+				0
+			)
+			scale(calc(1 - var(--hero-scroll) * 0.1));
+		filter: blur(calc(var(--hero-scroll) * 11px));
+		will-change: transform, opacity, filter;
+		transform-origin: center bottom;
+	}
+	.portrait-aura {
+		position: absolute;
+		inset: 12% 8% 10% 18%;
+		border-radius: 50%;
+		background: radial-gradient(
+			circle at 55% 38%,
+			color-mix(in srgb, var(--portrait-accent, var(--flash)) 38%, transparent) 0%,
+			transparent 70%
+		);
+		filter: blur(48px);
+		opacity: 0.75;
+		transition: background 0.8s var(--ease-out);
+	}
+	.hero-portrait img {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		object-position: right bottom;
+		/* Desvanece suavemente el hombro izquierdo y la base para evitar cortes duros */
+		mask-image:
+			linear-gradient(to right, transparent 0%, #000 18%, #000 100%),
+			linear-gradient(to bottom, #000 72%, transparent 100%);
+		mask-composite: intersect;
+		-webkit-mask-image:
+			linear-gradient(to right, transparent 0%, #000 18%, #000 100%),
+			linear-gradient(to bottom, #000 72%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		filter: brightness(light-dark(0.96, 0.86)) contrast(1.06)
+			saturate(0.92)
+			drop-shadow(-14px 12px 32px rgb(0 0 0 / light-dark(0.18, 0.5)));
+		animation: portrait-enter 1s var(--ease-out) both;
+	}
+	@keyframes portrait-enter {
+		from {
+			opacity: 0;
+			transform: translate3d(24px, 24px, 0) scale(0.97);
+		}
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0) scale(1);
+		}
 	}
 	.word-zone {
 		position: absolute;
 		right: var(--gutter);
-		bottom: clamp(2rem, 7vh, 5rem);
-		width: min(58vw, 60rem);
+		bottom: clamp(1.5rem, 6vh, 4rem);
+		width: min(62vw, 60rem);
 		height: clamp(7rem, 26vh, 16rem);
 		pointer-events: none;
+		z-index: 2;
 	}
 	.copy {
+		position: relative;
+		z-index: 3;
 		max-width: 46rem;
 		display: grid;
 		gap: clamp(1.25rem, 2.5vw, 2rem);
@@ -429,6 +575,18 @@
 		font-size: clamp(3rem, 8.5vw, 6.25rem);
 		display: grid;
 		margin: 0;
+	}
+	/* Salida coreografiada al scrollear: José y Rivera se deslizan hacia la izquierda con parallax */
+	.name > span:first-child {
+		display: block;
+		opacity: calc(1 - var(--hero-scroll) * 1.22);
+		transform: translate3d(
+			calc(var(--hero-scroll) * -125px),
+			calc(var(--hero-scroll) * -16px),
+			0
+		);
+		filter: blur(calc(var(--hero-scroll) * 4px));
+		will-change: transform, opacity, filter;
 	}
 	.nova {
 		/* Hug the letters: the storm bursts from and sheds off this box */
@@ -440,7 +598,14 @@
 		/* At rest the flash waits off the right edge; sweep() pulls it through */
 		background-position: 100% 0;
 		color: transparent;
-		filter: drop-shadow(var(--glow));
+		opacity: calc(1 - var(--hero-scroll) * 1.16);
+		transform: translate3d(
+			calc(var(--hero-scroll) * -78px),
+			calc(var(--hero-scroll) * -8px),
+			0
+		);
+		filter: drop-shadow(var(--glow)) blur(calc(var(--hero-scroll) * 3px));
+		will-change: transform, opacity, filter;
 	}
 	.code {
 		font-family: var(--font-code);
@@ -450,6 +615,13 @@
 		color: var(--ink-soft);
 		padding-left: 1rem;
 		border-left: 1px solid var(--rule);
+		opacity: calc(1 - var(--hero-scroll) * 1.28);
+		transform: translate3d(
+			calc(var(--hero-scroll) * -52px),
+			calc(var(--hero-scroll) * 18px),
+			0
+		);
+		will-change: transform, opacity;
 	}
 	.code p {
 		margin: 0;
@@ -524,6 +696,13 @@
 		color: var(--ink);
 		text-decoration: underline;
 		text-decoration-color: var(--flash);
+		opacity: calc(1 - var(--hero-scroll) * 1.4);
+		transform: translate3d(
+			calc(var(--hero-scroll) * -32px),
+			calc(var(--hero-scroll) * 28px),
+			0
+		);
+		will-change: transform, opacity;
 	}
 	.onward :global(svg) {
 		transition: transform 0.4s var(--ease-out);
@@ -536,17 +715,40 @@
 			min-height: auto;
 			align-content: start;
 		}
-		.copy {
+		.weather {
+			mask-image: none;
+			-webkit-mask-image: none;
+		}
+		.hero-portrait {
+			position: relative;
 			grid-row: 1;
+			inset: auto;
+			justify-self: center;
+			height: auto;
+			width: clamp(15rem, 68vw, 22rem);
+			max-width: 100%;
+			margin-bottom: -1.5rem;
+		}
+		.hero-portrait img {
+			object-position: center bottom;
+			mask-image:
+				linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+				linear-gradient(to bottom, #000 72%, transparent 100%);
+			-webkit-mask-image:
+				linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%),
+				linear-gradient(to bottom, #000 72%, transparent 100%);
+		}
+		.copy {
+			grid-row: 2;
 		}
 		/* On phones the word condenses right under the traits, in the page flow */
 		.word-zone {
 			position: relative;
-			grid-row: 2;
+			grid-row: 3;
 			inset: auto;
 			width: 100%;
 			height: clamp(5.5rem, 26vw, 8rem);
-			margin-top: 2.5rem;
+			margin-top: 2rem;
 		}
 	}
 	@media (max-width: 26rem) {
@@ -557,6 +759,18 @@
 	@media (prefers-reduced-motion: reduce) {
 		.nova {
 			background-position: 50% 0;
+		}
+		.hero-portrait,
+		.hero-portrait img,
+		.name > span:first-child,
+		.nova,
+		.code,
+		.onward,
+		.weather {
+			animation: none;
+			opacity: 1;
+			transform: none;
+			filter: none;
 		}
 		.canopy,
 		.twinkle,
