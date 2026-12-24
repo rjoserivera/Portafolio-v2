@@ -239,11 +239,7 @@
 	<canvas class="weather" bind:this={canvas} aria-hidden="true"></canvas>
 
 	<!-- Retrato recortado sin fondo: sobresale con relieve y se desvanece suavemente al hacer scroll -->
-	<div
-		class="hero-portrait"
-		style:--portrait-accent={traitColors[active]}
-		aria-hidden="true"
-	>
+	<div class="hero-portrait" style:--portrait-accent={traitColors[active]} aria-hidden="true">
 		<div class="portrait-aura"></div>
 		<img
 			src={asset('/images/yo-cutout.png')}
@@ -470,15 +466,15 @@
 		transform: translate3d(0, calc(var(--hero-scroll) * 28px), 0);
 		will-change: opacity, transform;
 		mask-image: radial-gradient(
-			ellipse clamp(8rem, 13vw, 14rem) clamp(7.5rem, 18vh, 13.5rem)
-				at calc(100% - clamp(10rem, 18vw, 19rem)) 29%,
+			ellipse clamp(8rem, 13vw, 14rem) clamp(7.5rem, 18vh, 13.5rem) at
+				calc(100% - clamp(10rem, 18vw, 19rem)) 29%,
 			transparent 0%,
 			transparent 50%,
 			#000 88%
 		);
 		-webkit-mask-image: radial-gradient(
-			ellipse clamp(8rem, 13vw, 14rem) clamp(7.5rem, 18vh, 13.5rem)
-				at calc(100% - clamp(10rem, 18vw, 19rem)) 29%,
+			ellipse clamp(8rem, 13vw, 14rem) clamp(7.5rem, 18vh, 13.5rem) at
+				calc(100% - clamp(10rem, 18vw, 19rem)) 29%,
 			transparent 0%,
 			transparent 50%,
 			#000 88%
@@ -501,11 +497,7 @@
 		user-select: none;
 		z-index: 0;
 		opacity: calc(var(--portrait-opacity) * (1 - var(--hero-scroll) * 1.25));
-		transform: translate3d(
-				calc(var(--hero-scroll) * 90px),
-				calc(var(--hero-scroll) * 96px),
-				0
-			)
+		transform: translate3d(calc(var(--hero-scroll) * 90px), calc(var(--hero-scroll) * 96px), 0)
 			scale(calc(1 - var(--hero-scroll) * 0.1));
 		filter: blur(calc(var(--hero-scroll) * 11px));
 		will-change: transform, opacity, filter;
@@ -539,8 +531,7 @@
 			linear-gradient(to right, transparent 0%, #000 18%, #000 100%),
 			linear-gradient(to bottom, #000 72%, transparent 100%);
 		-webkit-mask-composite: source-in;
-		filter: brightness(light-dark(0.96, 0.86)) contrast(1.06)
-			saturate(0.92)
+		filter: brightness(light-dark(0.96, 0.86)) contrast(1.06) saturate(0.92)
 			drop-shadow(-14px 12px 32px rgb(0 0 0 / light-dark(0.18, 0.5)));
 		animation: portrait-enter 1s var(--ease-out) both;
 	}
@@ -580,11 +571,7 @@
 	.name > span:first-child {
 		display: block;
 		opacity: calc(1 - var(--hero-scroll) * 1.22);
-		transform: translate3d(
-			calc(var(--hero-scroll) * -125px),
-			calc(var(--hero-scroll) * -16px),
-			0
-		);
+		transform: translate3d(calc(var(--hero-scroll) * -125px), calc(var(--hero-scroll) * -16px), 0);
 		filter: blur(calc(var(--hero-scroll) * 4px));
 		will-change: transform, opacity, filter;
 	}
@@ -599,11 +586,7 @@
 		background-position: 100% 0;
 		color: transparent;
 		opacity: calc(1 - var(--hero-scroll) * 1.16);
-		transform: translate3d(
-			calc(var(--hero-scroll) * -78px),
-			calc(var(--hero-scroll) * -8px),
-			0
-		);
+		transform: translate3d(calc(var(--hero-scroll) * -78px), calc(var(--hero-scroll) * -8px), 0);
 		filter: drop-shadow(var(--glow)) blur(calc(var(--hero-scroll) * 3px));
 		will-change: transform, opacity, filter;
 	}
@@ -616,11 +599,7 @@
 		padding-left: 1rem;
 		border-left: 1px solid var(--rule);
 		opacity: calc(1 - var(--hero-scroll) * 1.28);
-		transform: translate3d(
-			calc(var(--hero-scroll) * -52px),
-			calc(var(--hero-scroll) * 18px),
-			0
-		);
+		transform: translate3d(calc(var(--hero-scroll) * -52px), calc(var(--hero-scroll) * 18px), 0);
 		will-change: transform, opacity;
 	}
 	.code p {
@@ -697,11 +676,7 @@
 		text-decoration: underline;
 		text-decoration-color: var(--flash);
 		opacity: calc(1 - var(--hero-scroll) * 1.4);
-		transform: translate3d(
-			calc(var(--hero-scroll) * -32px),
-			calc(var(--hero-scroll) * 28px),
-			0
-		);
+		transform: translate3d(calc(var(--hero-scroll) * -32px), calc(var(--hero-scroll) * 28px), 0);
 		will-change: transform, opacity;
 	}
 	.onward :global(svg) {
